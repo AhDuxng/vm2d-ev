@@ -1,0 +1,369 @@
+/* ======================================
+   VM2D-ev | The Synthetic Ether
+   Design System - Core Styles
+   ====================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ======================================
+   CSS Custom Properties (Design Tokens)
+   ====================================== */
+:root {
+  /* --- Colors: Background & Surface --- */
+  --color-background: #131313;
+  --color-surface: #131313;
+  --color-surface-dim: #131313;
+  --color-surface-bright: #3a3939;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-low: #1c1b1b;
+  --color-surface-container: #201f1f;
+  --color-surface-container-high: #2a2a2a;
+  --color-surface-container-highest: #353534;
+  --color-surface-variant: #353534;
+
+  /* --- Colors: Primary (Electric Blue) --- */
+  --color-primary: #a5e7ff;
+  --color-primary-container: #00d2ff;
+  --color-primary-fixed: #b6ebff;
+  --color-primary-fixed-dim: #47d6ff;
+  --color-on-primary: #003543;
+  --color-on-primary-container: #00566a;
+  --color-on-primary-fixed: #001f28;
+  --color-on-primary-fixed-variant: #004e60;
+  --color-inverse-primary: #00677f;
+
+  /* --- Colors: Secondary --- */
+  --color-secondary: #c8c6c8;
+  --color-secondary-container: #474649;
+  --color-secondary-fixed: #e5e1e4;
+  --color-secondary-fixed-dim: #c8c6c8;
+  --color-on-secondary: #313032;
+  --color-on-secondary-container: #b7b4b7;
+  --color-on-secondary-fixed: #1c1b1d;
+  --color-on-secondary-fixed-variant: #474649;
+
+  /* --- Colors: Tertiary (Violet Pulse) --- */
+  --color-tertiary: #e4d7ff;
+  --color-tertiary-container: #cbb6ff;
+  --color-tertiary-fixed: #e9ddff;
+  --color-tertiary-fixed-dim: #d0bcff;
+  --color-on-tertiary: #3c0091;
+  --color-on-tertiary-container: #5d25c7;
+  --color-on-tertiary-fixed: #23005c;
+  --color-on-tertiary-fixed-variant: #5516be;
+
+  /* --- Colors: On-Surface --- */
+  --color-on-surface: #e5e2e1;
+  --color-on-surface-variant: #bbc9cf;
+  --color-on-background: #e5e2e1;
+  --color-inverse-surface: #e5e2e1;
+  --color-inverse-on-surface: #313030;
+
+  /* --- Colors: Outline --- */
+  --color-outline: #859399;
+  --color-outline-variant: #3c494e;
+
+  /* --- Colors: Error --- */
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error: #690005;
+  --color-on-error-container: #ffdad6;
+
+  /* --- Colors: Surface Tint --- */
+  --color-surface-tint: #47d6ff;
+
+  /* --- Typography --- */
+  --font-headline: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
+
+  /* --- Spacing Scale --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* --- Border Radius --- */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+
+  /* --- Transitions --- */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+  --transition-glacial: 700ms ease;
+}
+
+/* ======================================
+   Reset & Base
+   ====================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  background: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ======================================
+   Utility Classes
+   ====================================== */
+
+/* --- Layout --- */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}
+
+.section {
+  padding: var(--space-32) 0;
+}
+
+/* --- Typography --- */
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-label {
+  font-family: var(--font-label);
+}
+
+.label-tag {
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+
+.section-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+/* --- Gradient & Glass --- */
+.synthetic-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+}
+
+.glass-panel {
+  background: rgba(53, 53, 52, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* --- Ghost Grid (background motif) --- */
+.ghost-grid {
+  background-image: radial-gradient(var(--color-outline-variant) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.05;
+}
+
+/* --- Ambient Glow --- */
+.glow-hover:hover {
+  box-shadow: 0 0 15px rgba(165, 231, 255, 0.4);
+}
+
+.ambient-shadow {
+  box-shadow: 0 20px 40px rgba(0, 210, 255, 0.08);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+  color: var(--color-on-primary);
+  padding: var(--space-5) var(--space-10);
+  font-size: 1.125rem;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 15px rgba(165, 231, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-secondary {
+  background: var(--color-surface-container-high);
+  border: 1px solid rgba(60, 73, 78, 0.2);
+  color: var(--color-on-surface);
+  padding: var(--space-5) var(--space-10);
+  font-size: 1.125rem;
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-container-highest);
+}
+
+.btn-nav {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+  color: var(--color-on-primary);
+  padding: var(--space-2) var(--space-6);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-xl);
+}
+
+.btn-nav:hover {
+  box-shadow: 0 0 15px rgba(165, 231, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+  color: var(--color-on-primary);
+  padding: var(--space-6) var(--space-12);
+  font-size: 1.25rem;
+  border-radius: var(--radius-full);
+}
+
+.btn-cta:hover {
+  box-shadow: 0 0 15px rgba(165, 231, 255, 0.4);
+  transform: scale(1.05);
+}
+
+/* --- Neural Chip --- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  backdrop-filter: blur(8px);
+}
+
+.chip-primary {
+  background: rgba(165, 231, 255, 0.2);
+  color: var(--color-primary);
+}
+
+.chip-tertiary {
+  background: rgba(203, 182, 255, 0.2);
+  color: var(--color-tertiary-container);
+}
+
+.chip-neutral {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* --- Cards --- */
+.card {
+  background: var(--color-surface-container-lowest);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  transition: transform var(--transition-slow);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* --- Gradient Text --- */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ======================================
+   Responsive
+   ====================================== */
+@media (max-width: 768px) {
+  :root {
+    --space-8: 1.25rem;
+    --space-32: 5rem;
+  }
+  
+  .container {
+    padding: 0 var(--space-4);
+  }
+}

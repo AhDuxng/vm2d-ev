@@ -1,0 +1,87 @@
+/* Vision section styles */
+.vision {
+  padding: var(--space-32) 0;
+  background: var(--color-surface-container-low);
+  position: relative;
+}
+
+/* Header layout */
+.vision__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-bottom: var(--space-24);
+}
+
+.vision__title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+}
+
+.vision__subtitle {
+  color: var(--color-on-surface-variant);
+  max-width: 24rem;
+}
+
+/* Card grid */
+.vision__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+/* Vision card */
+.vision-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.vision-card__icon {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.vision-card__icon--primary {
+  background: rgba(165, 231, 255, 0.1);
+  color: var(--color-primary);
+}
+
+.vision-card__icon--tertiary {
+  background: rgba(203, 182, 255, 0.1);
+  color: var(--color-tertiary-container);
+}
+
+.vision-card__icon--container {
+  background: rgba(0, 210, 255, 0.1);
+  color: var(--color-primary-container);
+}
+
+.vision-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.vision-card__desc {
+  color: var(--color-on-surface-variant);
+  line-height: 1.7;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .vision__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .vision__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

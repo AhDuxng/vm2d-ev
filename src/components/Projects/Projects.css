@@ -1,0 +1,125 @@
+/* Projects section - bento grid */
+.projects {
+  padding: var(--space-32) 0;
+  background: var(--color-background);
+}
+
+.projects__header {
+  text-align: center;
+  margin-bottom: var(--space-24);
+}
+
+.projects__title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+}
+
+/* Bento grid */
+.projects__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+/* Project card */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-container-low);
+  cursor: pointer;
+}
+
+.project-card--large {
+  height: 500px;
+}
+
+.project-card--small {
+  height: 400px;
+}
+
+.project-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-glacial);
+  opacity: 0.6;
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.05);
+}
+
+.project-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 60%);
+}
+
+.project-card__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: var(--space-8);
+  width: 100%;
+}
+
+.project-card__content--large {
+  padding: var(--space-12);
+}
+
+.project-card__tags {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.project-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.project-card__title--large {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-4);
+}
+
+.project-card__desc {
+  color: #cbd5e1;
+  font-size: 0.875rem;
+}
+
+.project-card__desc--large {
+  font-size: 1rem;
+  max-width: 36rem;
+}
+
+/* Responsive bento grid */
+@media (min-width: 768px) {
+  .projects__grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  /* Row 1: large (8col) + small (4col) */
+  .project-card:nth-child(1) {
+    grid-column: span 8;
+  }
+
+  .project-card:nth-child(2) {
+    grid-column: span 4;
+  }
+
+  /* Row 2: small (4col) + large (8col) */
+  .project-card:nth-child(3) {
+    grid-column: span 4;
+  }
+
+  .project-card:nth-child(4) {
+    grid-column: span 8;
+  }
+}
